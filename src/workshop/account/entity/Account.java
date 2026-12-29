@@ -1,4 +1,5 @@
 package workshop.account.entity;
+import workshop.account.exception.InsufficientBalanceException;
 
 public class Account {
 	private String custId;
@@ -6,8 +7,12 @@ public class Account {
 	private int balance;
 	
 	//default constructor
-	public Account(){
-
+	public Account() {}
+	
+	public Account(String custId, String acctId, int balance){
+		this.custId = custId;
+		this.acctId = acctId;
+		this.balance = balance;
 	}
 	
 	//getter setter setting
@@ -35,9 +40,17 @@ public class Account {
 	}
 	
 	//withdraw method
-	//TODO: 잔액 부족 처리
-	public void withdraw(int amount) {
-		this.balance -= amount;
+	public void withdraw(int amount) throws InsufficientBalanceException {
+		if(amount > this.balance) {
+			throw new InsufficientBalanceException("잔액이 부족합니다. 현재잔액은 = ", this.balance);
+		}else {
+			this.balance -= amount;
+		}
+	}
+	
+	@Override
+	public String toString() {
+		return "Account [custId="+custId+", " + "acctId="+acctId+", " + "balance="+balance+"]";
 	}
 	
 }

@@ -1,20 +1,24 @@
 package workshop.account.control;
 import workshop.account.entity.Account;
+import workshop.account.exception.InsufficientBalanceException;
 
 public class AccountTest {
 	public static void main(String[] args) {
-		Account account = new Account();
-		account.setCustId("A1100");
-		account.setAcctId("221-22-3477");
+		Account account = new Account("A1100","221-22-3477",100000);
 		
-		account.deposit(100000);
 		System.out.println("고객번호: "+account.getCustId());
 		System.out.println("계좌번호: "+account.getAcctId());
 		System.out.println("잔액: "+account.getBalance());
 		account.deposit(10000);
 		System.out.println("잔액: "+account.getBalance());
-		account.withdraw(20000);
+		
+		try {
+			account.withdraw(20000);
+		}catch(InsufficientBalanceException e) { 
+			System.out.println(e.getMessage() + e.getCurrentBalance());
+		}
 		System.out.println("잔액: "+account.getBalance());
+		
 		System.out.println("end of p");
 	}
 }
