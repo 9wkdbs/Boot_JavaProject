@@ -13,11 +13,11 @@ public class AccountTest {
 		System.out.println("잔액: "+account.getBalance());
 		
 		try {
-			account.withdraw(20000);
+			account.withdraw(1000000);
+			System.out.println("잔액: "+account.getBalance());
 		}catch(InsufficientBalanceException e) { 
 			System.out.println(e.getMessage() + e.getCurrentBalance());
 		}
-		System.out.println("잔액: "+account.getBalance());
 		
 		System.out.println("end of p");
 	}
