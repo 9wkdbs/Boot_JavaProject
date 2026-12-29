@@ -5,11 +5,12 @@ public class Account {
 	private String acctId;
 	private int balance;
 	
-//	public Account(){
-//
-//	}
+	//default constructor
+	public Account(){
+
+	}
 	
-	//getter setter init
+	//getter setter setting
 	public String getCustId() {
 		return custId;
 	}
@@ -28,11 +29,13 @@ public class Account {
 		return balance;
 	}
 	
-	//method
+	//deposit method
 	public void deposit(int amount) {
 		this.balance += amount;
 	}
 	
+	//withdraw method
+	//TODO: 잔액 부족 처리
 	public void withdraw(int amount) {
 		this.balance -= amount;
 	}
